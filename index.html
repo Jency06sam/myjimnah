@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jimnah Turns 5 💙</title>  <!-- ===== STYLES ===== -->  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #eef6ff, #ffffff);
+      color: #333;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      color: #3b82f6;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 16px;
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.05rem;
+      color: #555;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+
+    .hero img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .message h2 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .message p {
+      line-height: 1.7;
+      color: #555;
+    }
+
+    .donation {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+    }
+
+    .progress {
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 18px;
+      margin: 18px 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #60a5fa, #93c5fd);
+      border-radius: 999px;
+      transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .donation h3 {
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+      color: #3b82f6;
+    }
+
+    .donation button {
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .donation button:hover {
+      transform: translateY(-2px);
+      background: #2563eb;
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0; transform: translateY(0) scale(0.6); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.1); }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style></head><body>
+  <div class="container">
+    <header>
+      <h1>Jimnah’s 5th Birthday Dream 💙</h1>
+      <div class="badge">Jimnah turns 5 🎉</div>
+      <p>A simple birthday wish with a big dream</p>
+      <p style="font-size:0.95rem;color:#666;">📅 24th February, 2026</p>
+    </header><section class="hero">
+  <div class="message">
+    <h2>Hello, Friends & Family 💛</h2>
+    <p>
+      Jimnah is turning 5 and already curious about technology. Instead of traditional gifts,
+      we’re raising support for a laptop to help him start Scratch programming.
+      Every contribution helps plant a big future.
+    </p>
+  </div>
+  <img src="Amos-(6).jpg" alt="Happy Child" />
+</section>
+
+<section class="donation">
+  <h3>Birthday Donation 🎁</h3>
+  <p>Goal: <strong>Laptop</strong></p>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <button id="donateBtn">Support Jimnah’s Dream 🚀</button>
+</section>
+
+<footer>
+  With love from Jimnah 💕<br />
+  Thank you for believing in my little beginning
+</footer>
+
+  </div>  <!-- ===== JAVASCRIPT (CLEAR & VISIBLE) ===== -->  <script>
+    const donateBtn = document.getElementById('donateBtn');
+    const progressBar = document.getElementById('progressBar');
+
+    const GOAL = 500000;
+    let total = Number(localStorage.getItem('totalRaised')) || 3000;
+
+    function updateProgress(amount = 0) {
+      total += amount;
+      localStorage.setItem('totalRaised', total);
+      const percent = Math.min((total / GOAL) * 100, 100);
+      progressBar.style.width = percent + '%';
+
+      if (amount > 0) {
+        for (let i = 0; i < 12; i++) {
+          const spark = document.createElement('span');
+          spark.textContent = '✨';
+          spark.style.position = 'fixed';
+          spark.style.left = Math.random() * 100 + 'vw';
+          spark.style.top = '60vh';
+          spark.style.fontSize = '20px';
+          spark.style.animation = 'sparkle 1.4s ease forwards';
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 1400);
+        }
+      }
+    }
+
+    updateProgress();
+
+    donateBtn.addEventListener('click', () => {
+      const popup = document.createElement('div');
+      popup.innerHTML = `
+        <div style="position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:999;">
+          <div style="background:#fff;padding:30px;border-radius:24px;max-width:360px;text-align:center;">
+            <h3 style="color:#3b82f6;">Support Jimnah 💙</h3>
+            <p style="font-size:0.9rem;color:#555;">Copy account number and enter amount</p>
+
+            <div style="background:#eff6ff;padding:14px;border-radius:16px;margin:14px 0;">
+              <strong>Jimnah Autason Amos</strong><br />
+              <span id="acct">1479790658</span><br />
+              <small>Access Bank</small><br /><br />
+              <button id="copyBtn" style="padding:6px 14px;border:none;border-radius:999px;background:#93c5fd;">Copy</button>
+            </div>
+
+            <input id="amount" type="number" placeholder="Enter amount (₦)" style="width:100%;padding:10px;border-radius:14px;border:1px solid #ddd;" />
+
+            <button id="done" disabled style="margin-top:14px;padding:10px 26px;border:none;border-radius:999px;background:#93c5fd;color:#00324d;opacity:0.4;cursor:not-allowed;">Done</button>
+          </div>
+        </div>`;
+
+      document.body.appendChild(popup);
+
+      const copyBtn = popup.querySelector('#copyBtn');
+      const doneBtn = popup.querySelector('#done');
+      const amountInput = popup.querySelector('#amount');
+      const acct = popup.querySelector('#acct').innerText;
+
+      let copied = false;
+
+      function check() {
+        if (copied && Number(amountInput.value) > 0) {
+          doneBtn.disabled = false;
+          doneBtn.style.opacity = '1';
+          doneBtn.style.cursor = 'pointer';
+          doneBtn.style.background = '#60a5fa';
+        }
+      }
+
+      copyBtn.onclick = () => {
+        navigator.clipboard.writeText(acct);
+        copyBtn.textContent = 'Copied ✓';
+        copied = true;
+        check();
+      };
+
+      amountInput.oninput = check;
+
+      doneBtn.onclick = () => {
+        updateProgress(Number(amountInput.value));
+        popup.remove();
+      };
+    });
+  </script></body>
+</html>
